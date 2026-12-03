@@ -5,7 +5,7 @@
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "category": "debrid",
     "tags": [
