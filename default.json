@@ -445,7 +445,7 @@
         "overrides": {
           "minimalisticgdrive": {
             "name": "{stream.resolution::exists[\"{stream.resolution::replace('2160p','✨ 4K')::replace('1440p','📀 2K')::replace('1080p','📺 1080p')::replace('720p','💿720p')}\"||\"N/A\"]}{service.cached[\" ✅ \"||\" ⛔ \"]}\n{?{stream.quality::upper}?}\n",
-            "description": "{?🔆 {stream.visualTags::join(' • ')}  ?}{?🔊 {stream.audioTags::join(' • ')}?}\n{stream.size::>0[\"📦 {stream.size::sbytes} \"||\"\"]}\n{?🌎 {stream.languages::join(' • ')}?}{?📝 {stream.subtitles::join(' • ')}?}\n"
+            "description": "{?🔆 {stream.visualTags::join(' • ')}  ?}{?🔊 {stream.audioTags::join(' • ')}?}\n{stream.size::>0[\"📦 {stream.size::sbytes} \"||\"\"]}\n{?Language: {stream.languageEmojis::replace('🇬🇧','🇺🇸')::replace('Dual Audio','👥')::slice(0,3)::join(' ')}{stream.languageEmojis::slice(3)::exists[\" +{stream.languageEmojis::slice(3)::length}\"||\"\"]}?}\n{?Subs: {stream.subtitleEmojis::replace('🇬🇧','🇺🇸')::slice(0,3)::join(' ')}{stream.subtitleEmojis::slice(3)::exists[\" +{stream.subtitleEmojis::slice(3)::length}\"||\"\"]}?}\n"
           }
         }
       }
