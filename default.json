@@ -5,7 +5,7 @@
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "category": "debrid",
     "tags": [
@@ -655,7 +655,7 @@
           "scrapeDebridAccountTorrents": false,
           "useMultipleInstances": false,
           "services": [
-            "{{services}}"
+            "torbox"
           ],
           "mediaTypes": [
             "movie",
@@ -675,7 +675,7 @@
             "stream"
           ],
           "services": [
-            "{{services}}"
+            "torbox"
           ],
           "mediaTypes": [
             "movie",
@@ -703,7 +703,7 @@
             "anime"
           ],
           "services": [
-            "{{services}}"
+            "torbox"
           ],
           "includeP2P": false,
           "useMultipleInstances": false
@@ -720,7 +720,7 @@
             "stream"
           ],
           "services": [
-            "{{services}}"
+            "torbox"
           ],
           "mediaTypes": [
             "movie",
