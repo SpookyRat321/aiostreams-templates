@@ -1,4 +1,7 @@
 # Changelog
+## 1.2.0 (2026-12-03)
+- Added the OpenSubtitles V3 Pro subtitles addon (English only, AI translations off)
+- Raised the per-resolution result limit from 2 to 3
 ## 1.1.3 (2026-12-03)
 - Small maintenance update, no configuration changes
 ## 1.1.2 (2026-12-03)

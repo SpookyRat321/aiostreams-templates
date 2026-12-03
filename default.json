@@ -5,7 +5,7 @@
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
-    "version": "1.1.3",
+    "version": "1.2.0",
     "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "changelogUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/CHANGELOG.md",
     "category": "debrid",
@@ -464,7 +464,7 @@
       "proxiedServices": []
     },
     "resultLimits": {
-      "resolution": 2,
+      "resolution": 3,
       "quality": 3,
       "mode": "conjunctive"
     },
@@ -737,6 +737,24 @@
             "anime"
           ],
           "useMultipleInstances": false
+        }
+      },
+      {
+        "type": "opensubtitles-v3-plus",
+        "instanceId": "b52",
+        "enabled": true,
+        "options": {
+          "name": "OpenSubtitles V3 Pro",
+          "timeout": 7000,
+          "resources": [
+            "subtitles"
+          ],
+          "language": [
+            "en"
+          ],
+          "sources": "all",
+          "includeAiTranslated": false,
+          "movieHashPlusAutoAdjustment": false
         }
       },
       {
