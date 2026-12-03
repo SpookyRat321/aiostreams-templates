@@ -1,0 +1,742 @@
+{
+  "metadata": {
+    "id": "default-2026-12-02.21-14-00-3uahkgl",
+    "name": "Default",
+    "description": "Debrid-only setup using Comet, Meteor, StremThru Torz and Torrentio. Title, year and episode matching, compatibility-first sorting, and a few easy options: display/HDR support, max resolution, languages, AV1, audio setup and fast results.",
+    "source": "external",
+    "author": "spooked",
+    "version": "1.0.0",
+    "category": "debrid",
+    "tags": [
+      "debrid"
+    ],
+    "serviceRequired": true,
+    "setToSaveInstallMenu": true,
+    "services": [
+      "torbox"
+    ],
+    "inputs": [
+      {
+        "id": "hdrSupport",
+        "name": "What does your screen support?",
+        "description": "Used to rank HDR formats. If unsure, pick HDR10.",
+        "type": "select",
+        "default": "hdr10",
+        "advanced": false,
+        "options": [
+          {
+            "value": "dv",
+            "label": "Dolby Vision and HDR10"
+          },
+          {
+            "value": "hdr10",
+            "label": "HDR10 only"
+          },
+          {
+            "value": "sdr",
+            "label": "SDR only (no HDR)"
+          }
+        ]
+      },
+      {
+        "id": "maxResolution",
+        "name": "Highest resolution you want",
+        "description": "Streams above this are hidden.",
+        "type": "select",
+        "default": "2160p",
+        "advanced": false,
+        "options": [
+          {
+            "value": "2160p",
+            "label": "4K (2160p)"
+          },
+          {
+            "value": "1080p",
+            "label": "1080p"
+          },
+          {
+            "value": "720p",
+            "label": "720p"
+          }
+        ]
+      },
+      {
+        "id": "languages",
+        "name": "Preferred languages",
+        "description": "Streams in these languages rank higher. Add Japanese for anime.",
+        "type": "multi-select",
+        "default": [
+          "English"
+        ],
+        "advanced": false,
+        "options": [
+          {
+            "value": "English",
+            "label": "English"
+          },
+          {
+            "value": "Spanish",
+            "label": "Spanish"
+          },
+          {
+            "value": "French",
+            "label": "French"
+          },
+          {
+            "value": "German",
+            "label": "German"
+          },
+          {
+            "value": "Italian",
+            "label": "Italian"
+          },
+          {
+            "value": "Portuguese",
+            "label": "Portuguese"
+          },
+          {
+            "value": "Japanese",
+            "label": "Japanese"
+          },
+          {
+            "value": "Korean",
+            "label": "Korean"
+          }
+        ]
+      },
+      {
+        "id": "allowAV1",
+        "name": "Allow AV1 streams",
+        "description": "Only enable if your devices decode AV1 in hardware.",
+        "type": "boolean",
+        "default": false,
+        "advanced": true
+      },
+      {
+        "id": "homeTheater",
+        "name": "Surround receiver with eARC",
+        "description": "Prefer Atmos and TrueHD audio. Leave off for TVs and soundbars.",
+        "type": "boolean",
+        "default": false,
+        "advanced": true
+      }
+    ]
+  },
+  "config": {
+    "trusted": false,
+    "excludedResolutions": [
+      "Unknown",
+      "144p",
+      "240p",
+      "360p",
+      "480p",
+      "576p",
+      {
+        "__if": "inputs.maxResolution == 1080p",
+        "__value": [
+          "2160p",
+          "1440p"
+        ]
+      },
+      {
+        "__if": "inputs.maxResolution == 720p",
+        "__value": [
+          "2160p",
+          "1440p",
+          "1080p"
+        ]
+      }
+    ],
+    "requiredResolutions": [],
+    "preferredResolutions": [
+      {
+        "__if": "inputs.maxResolution == 2160p",
+        "__value": "2160p"
+      },
+      {
+        "__if": "inputs.maxResolution == 2160p",
+        "__value": "1440p"
+      },
+      {
+        "__if": "inputs.maxResolution != 720p",
+        "__value": "1080p"
+      },
+      "720p"
+    ],
+    "excludedQualities": [
+      "CAM",
+      "SCR",
+      "TS",
+      "TC",
+      "Unknown"
+    ],
+    "preferredQualities": [
+      "BluRay REMUX",
+      "BluRay",
+      "WEB-DL",
+      "WEBRip",
+      "HDRip",
+      "HC HD-Rip",
+      "DVD REMUX"
+    ],
+    "preferredLanguages": [
+      "{{inputs.languages}}"
+    ],
+    "preferredSubtitles": [
+      "English"
+    ],
+    "excludedVisualTags": [
+      "3D",
+      "Unknown",
+      "AI",
+      "Upscaled",
+      "H-SBS",
+      "H-OU"
+    ],
+    "preferredVisualTags": [
+      {
+        "__if": "inputs.hdrSupport == sdr",
+        "__value": "SDR"
+      },
+      {
+        "__if": "inputs.hdrSupport == dv",
+        "__value": "HDR+DV"
+      },
+      {
+        "__if": "inputs.hdrSupport == dv",
+        "__value": "DV"
+      },
+      "HDR10",
+      "HDR10+",
+      "HDR",
+      {
+        "__if": "inputs.hdrSupport != sdr",
+        "__value": "SDR"
+      }
+    ],
+    "preferredAudioTags": [
+      {
+        "__if": "inputs.homeTheater",
+        "__value": [
+          "Atmos",
+          "TrueHD"
+        ]
+      },
+      "DD+",
+      "DD"
+    ],
+    "preferredAudioChannels": [
+      "5.1",
+      "2.0",
+      "7.1"
+    ],
+    "requiredStreamTypes": [],
+    "preferredStreamTypes": [
+      "debrid"
+    ],
+    "excludedEncodes": [
+      "DivX",
+      "XviD",
+      "Unknown",
+      {
+        "__if": "!inputs.allowAV1",
+        "__value": "AV1"
+      }
+    ],
+    "preferredEncodes": [
+      "AVC",
+      "HEVC"
+    ],
+    "excludedReleaseGroups": [
+      "YTS",
+      "YIFY"
+    ],
+    "excludedKeywords": [
+      "HC",
+      "hardsub",
+      "hardcoded",
+      "KORSUB",
+      "sample",
+      "trailer",
+      "upscaled",
+      "upscale"
+    ],
+    "ageRangeTypes": [
+      "usenet"
+    ],
+    "digitalReleaseFilter": {
+      "enabled": false,
+      "tolerance": 0,
+      "requestTypes": [],
+      "addons": [],
+      "showInfoOnFilter": true
+    },
+    "enableSeadex": true,
+    "regexOverrides": [],
+    "groups": {
+      "enabled": false
+    },
+    "sortCriteria": {
+      "global": [
+        {
+          "key": "cached",
+          "direction": "desc"
+        },
+        {
+          "key": "library",
+          "direction": "desc"
+        },
+        {
+          "key": "resolution",
+          "direction": "desc"
+        },
+        {
+          "key": "quality",
+          "direction": "desc"
+        },
+        {
+          "key": "streamExpressionScore",
+          "direction": "desc"
+        },
+        {
+          "key": "regexPatterns",
+          "direction": "desc"
+        },
+        {
+          "key": "streamType",
+          "direction": "desc"
+        },
+        {
+          "key": "visualTag",
+          "direction": "desc"
+        },
+        {
+          "key": "audioTag",
+          "direction": "desc"
+        },
+        {
+          "key": "audioChannel",
+          "direction": "desc"
+        },
+        {
+          "key": "encode",
+          "direction": "desc"
+        },
+        {
+          "key": "language",
+          "direction": "desc"
+        },
+        {
+          "key": "subtitle",
+          "direction": "desc"
+        },
+        {
+          "key": "size",
+          "direction": "desc"
+        }
+      ],
+      "movies": [
+        {
+          "key": "cached",
+          "direction": "desc"
+        },
+        {
+          "key": "resolution",
+          "direction": "desc"
+        },
+        {
+          "key": "quality",
+          "direction": "desc"
+        },
+        {
+          "key": "regexPatterns",
+          "direction": "desc"
+        },
+        {
+          "key": "visualTag",
+          "direction": "desc"
+        },
+        {
+          "key": "encode",
+          "direction": "desc"
+        },
+        {
+          "key": "audioTag",
+          "direction": "desc"
+        },
+        {
+          "key": "language",
+          "direction": "desc"
+        }
+      ],
+      "series": [
+        {
+          "key": "cached",
+          "direction": "desc"
+        },
+        {
+          "key": "resolution",
+          "direction": "desc"
+        },
+        {
+          "key": "quality",
+          "direction": "desc"
+        },
+        {
+          "key": "regexPatterns",
+          "direction": "desc"
+        },
+        {
+          "key": "language",
+          "direction": "desc"
+        },
+        {
+          "key": "visualTag",
+          "direction": "desc"
+        },
+        {
+          "key": "encode",
+          "direction": "desc"
+        },
+        {
+          "key": "size",
+          "direction": "desc"
+        }
+      ],
+      "anime": [
+        {
+          "key": "cached",
+          "direction": "desc"
+        },
+        {
+          "key": "resolution",
+          "direction": "desc"
+        },
+        {
+          "key": "quality",
+          "direction": "desc"
+        },
+        {
+          "key": "language",
+          "direction": "desc"
+        },
+        {
+          "key": "regexPatterns",
+          "direction": "desc"
+        },
+        {
+          "key": "visualTag",
+          "direction": "desc"
+        },
+        {
+          "key": "encode",
+          "direction": "desc"
+        },
+        {
+          "key": "size",
+          "direction": "desc"
+        }
+      ]
+    },
+    "formatter": {
+      "id": "minimalisticgdrive",
+      "definitions": {
+        "overrides": {
+          "minimalisticgdrive": {
+            "name": "{stream.resolution::exists[\"{stream.resolution::replace('2160p','✨ 4K')::replace('1440p','📀 2K')::replace('1080p','📺 1080p')::replace('720p','💿720p')}\"||\"N/A\"]}{service.cached[\" ✅ \"||\" ⛔ \"]}\n{?{stream.quality::upper}?}\n",
+            "description": "{?🔆 {stream.visualTags::join(' • ')}  ?}{?🔊 {stream.audioTags::join(' • ')}?}\n{stream.size::>0[\"📦 {stream.size::sbytes} \"||\"\"]}\n{?🌎 {stream.languages::join(' • ')}?}{?📝 {stream.subtitles::join(' • ')}?}\n"
+          }
+        }
+      }
+    },
+    "proxy": {
+      "id": "builtin",
+      "proxiedServices": []
+    },
+    "resultLimits": {
+      "resolution": 2,
+      "quality": 3,
+      "mode": "conjunctive"
+    },
+    "statistics": {
+      "enabled": false,
+      "position": "bottom",
+      "statsToShow": [
+        "addon",
+        "filter",
+        "timing"
+      ],
+      "showFilterStatsOnNoStreams": true
+    },
+    "tmdbAccessToken": "<required_template_placeholder>",
+    "yearMatching": {
+      "enabled": true,
+      "requestTypes": [
+        "movie"
+      ],
+      "addons": []
+    },
+    "titleMatching": {
+      "mode": "exact",
+      "enabled": true,
+      "requestTypes": [
+        "movie",
+        "series"
+      ],
+      "addons": []
+    },
+    "seasonEpisodeMatching": {
+      "enabled": true,
+      "requestTypes": [
+        "series"
+      ],
+      "addons": []
+    },
+    "episodeTitleMatching": {
+      "enabled": true,
+      "requestTypes": [
+        "series"
+      ],
+      "addons": []
+    },
+    "languageInference": {
+      "enabled": true,
+      "sources": []
+    },
+    "deduplicator": {
+      "enabled": true,
+      "multiGroupBehaviour": "aggressive",
+      "keys": [
+        "filename",
+        "infoHash"
+      ],
+      "cached": "single_result",
+      "uncached": "per_service",
+      "p2p": "single_result",
+      "http": "disabled",
+      "live": "disabled",
+      "youtube": "disabled",
+      "external": "disabled",
+      "smartDetectAttributes": [
+        "size",
+        "resolution",
+        "quality",
+        "visualTags",
+        "audioTags",
+        "audioChannels",
+        "languages",
+        "encode",
+        "edition",
+        "network",
+        "remastered",
+        "releaseGroup"
+      ],
+      "smartDetectRounding": 10,
+      "libraryBehaviour": "ignore"
+    },
+    "autoPlay": {
+      "enabled": false,
+      "method": "matchingFile",
+      "attributes": [
+        "resolution",
+        "quality",
+        "releaseGroup"
+      ]
+    },
+    "precacheNextEpisode": false,
+    "precacheSelector": "count(cached(streams)) == 0 ? uncached(streams) : []",
+    "precacheSingleStream": true,
+    "services": [
+      {
+        "id": "realdebrid",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "alldebrid",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "premiumize",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "debridlink",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "torbox",
+        "enabled": true,
+        "credentials": {}
+      },
+      {
+        "id": "stremio_nntp",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "nzbdav",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "aiostreams",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "altmount",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "offcloud",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "putio",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "easynews",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "easydebrid",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "debrider",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "pikpak",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "seedr",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "stremthru_newz",
+        "enabled": false,
+        "credentials": {}
+      },
+      {
+        "id": "torrin",
+        "enabled": false,
+        "credentials": {}
+      }
+    ],
+    "presets": [
+      {
+        "type": "comet",
+        "instanceId": "0c7",
+        "enabled": true,
+        "options": {
+          "name": "Comet",
+          "timeout": 7000,
+          "resources": [
+            "stream"
+          ],
+          "includeP2P": false,
+          "removeTrash": true,
+          "scrapeDebridAccountTorrents": false,
+          "useMultipleInstances": false,
+          "services": [
+            "{{services}}"
+          ],
+          "mediaTypes": [
+            "movie",
+            "series",
+            "anime"
+          ]
+        }
+      },
+      {
+        "type": "meteor",
+        "instanceId": "e93",
+        "enabled": true,
+        "options": {
+          "name": "Meteor",
+          "timeout": 7000,
+          "resources": [
+            "stream"
+          ],
+          "services": [
+            "{{services}}"
+          ],
+          "mediaTypes": [
+            "movie",
+            "series",
+            "anime"
+          ],
+          "includeP2P": false,
+          "removeTrash": true,
+          "useMultipleInstances": false
+        }
+      },
+      {
+        "type": "stremthruTorz",
+        "instanceId": "e32",
+        "enabled": true,
+        "options": {
+          "name": "StremThru Torz",
+          "timeout": 7000,
+          "resources": [
+            "stream"
+          ],
+          "mediaTypes": [
+            "movie",
+            "series",
+            "anime"
+          ],
+          "services": [
+            "{{services}}"
+          ],
+          "includeP2P": false,
+          "useMultipleInstances": false
+        }
+      },
+      {
+        "type": "torrentio",
+        "instanceId": "ca3",
+        "enabled": true,
+        "options": {
+          "name": "Torrentio",
+          "timeout": 7000,
+          "resources": [
+            "stream"
+          ],
+          "services": [
+            "{{services}}"
+          ],
+          "mediaTypes": [
+            "movie",
+            "series",
+            "anime"
+          ],
+          "useMultipleInstances": false
+        }
+      }
+    ],
+    "cacheAndPlay": {
+      "enabled": false,
+      "streamTypes": [
+        "usenet"
+      ]
+    },
+    "checkOwned": true,
+    "tvdbApiKey": "<optional_template_placeholder>"
+  }
+}
