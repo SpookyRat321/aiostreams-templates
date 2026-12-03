@@ -1,8 +1,8 @@
 {
   "metadata": {
     "id": "default-2026-12-02.21-14-00-3uahkgl",
-    "name": "Default",
-    "description": "Debrid-only setup using Comet, Meteor, StremThru Torz and Torrentio. Title, year and episode matching, compatibility-first sorting, and a few easy options: display/HDR support, max resolution, languages, AV1, audio setup and fast results.",
+    "name": "Start Here",
+    "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
     "version": "1.0.0",
