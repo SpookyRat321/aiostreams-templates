@@ -1,4 +1,6 @@
 # Changelog
+## 1.1.3 (2026-12-03)
+- Small maintenance update, no configuration changes
 ## 1.1.2 (2026-12-03)
 - Added a changelog so you can see what changed between versions
 ## 1.1.1 (2026-12-03)
