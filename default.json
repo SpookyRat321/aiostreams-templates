@@ -1,11 +1,12 @@
 {
   "metadata": {
-    "id": "default-2026-12-02.21-14-00-3uahkgl",
+    "id": "spooked.start-here",
     "name": "Start Here",
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
     "version": "1.0.0",
+    "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "category": "debrid",
     "tags": [
       "debrid"
