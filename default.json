@@ -5,7 +5,7 @@
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "category": "debrid",
     "tags": [
@@ -120,6 +120,14 @@
         "type": "boolean",
         "default": false,
         "advanced": true
+      },
+      {
+        "id": "includeUsaTvNext",
+        "name": "Include USA TV Next",
+        "description": "Adds live USA TV channels (catalogs and streams) from the USA TV Next addon. It does not use your debrid service.",
+        "type": "boolean",
+        "default": false,
+        "advanced": false
       }
     ]
   },
@@ -728,6 +736,20 @@
             "anime"
           ],
           "useMultipleInstances": false
+        }
+      },
+      {
+        "__if": "inputs.includeUsaTvNext",
+        "type": "usa-tv-next",
+        "instanceId": "7d4",
+        "enabled": true,
+        "options": {
+          "name": "USA TV Next",
+          "resources": [
+            "catalog",
+            "meta",
+            "stream"
+          ]
         }
       }
     ],
