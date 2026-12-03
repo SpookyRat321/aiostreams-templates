@@ -1,0 +1,13 @@
+# Changelog
+## 1.1.2 (2026-12-03)
+- Added a changelog so you can see what changed between versions
+## 1.1.1 (2026-12-03)
+- Fixed the optional USA TV Next addon failing validation (it was missing a timeout)
+## 1.1.0 (2026-12-03)
+- Added an optional "Include USA TV Next" toggle for live USA TV channels (off by default)
+## 1.0.2 (2026-12-03)
+- Addons now use TorBox directly, so they are filled in correctly on import
+## 1.0.1 (2026-12-03)
+- Updated how languages and subtitles are shown: flags, up to three, and +N for extras
+## 1.0.0 (2026-12-02)
+- Initial release
