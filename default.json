@@ -5,7 +5,7 @@
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "changelogUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/CHANGELOG.md",
     "category": "debrid",
@@ -18,6 +18,13 @@
       "torbox"
     ],
     "inputs": [
+      {
+        "id": "overwriteWarning",
+        "name": "Heads up",
+        "description": "Applying this template, or updating to a newer version, overwrites any changes you have made yourself. Export a backup first (Configuration → Backups → Export).",
+        "type": "alert",
+        "intent": "warning"
+      },
       {
         "id": "hdrSupport",
         "name": "What does your screen support?",

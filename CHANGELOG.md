@@ -1,4 +1,6 @@
 # Changelog
+## 1.2.1 (2026-12-03)
+- Added a warning: applying this template or updating it overwrites any changes you have made yourself. Export a backup first
 ## 1.2.0 (2026-12-03)
 - Added the OpenSubtitles V3 Pro subtitles addon (English only, AI translations off)
 - Raised the per-resolution result limit from 2 to 3
