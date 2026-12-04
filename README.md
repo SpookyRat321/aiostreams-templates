@@ -14,8 +14,11 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
   OpenSubtitles V3 Pro for subtitles (English only, AI translations off).
   USA TV Next, for live USA TV channels, is optional and off by default.
 - **Matching:** title (exact), year (movies), season and episode, and episode title.
-- **Filters:** hides 576p and below, CAM/SCR/TS/TC releases, 3D, AI and upscaled
-  releases, DivX/XviD, YTS/YIFY, and releases marked as hardcoded subtitles.
+- **Filters:** hides CAM/SCR/TS/TC releases, 3D, AI and upscaled releases, DivX/XviD,
+  YTS/YIFY, and releases marked as hardcoded subtitles.
+- **Low-resolution fallback:** streams at 576p and below, or with an unknown resolution,
+  only appear when fewer than 3 cached streams at 720p or higher are available. This keeps
+  older titles watchable without cluttering newer ones.
 - **Sorting:** cached results first, then resolution, quality, HDR and audio, and so on.
 - **Result limits:** up to 3 results per resolution and 3 per quality.
 - **Formatter:** a compact layout showing resolution, cached status, quality, HDR and

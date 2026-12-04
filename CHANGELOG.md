@@ -1,4 +1,6 @@
 # Changelog
+## 1.3.0 (2026-12-03)
+- Older titles now show up: streams with an unknown resolution, quality, HDR tag or encode, and streams at 576p or below, are no longer always hidden. They only appear when fewer than 3 cached streams at 720p or higher are available
 ## 1.2.2 (2026-12-03)
 - Stopped filtering out releases that contain the words "trailer" or "sample", which could hide titles such as Trailer Park Boys
 ## 1.2.1 (2026-12-03)
