@@ -1,4 +1,6 @@
 # Changelog
+## 1.2.2 (2026-12-03)
+- Stopped filtering out releases that contain the words "trailer" or "sample", which could hide titles such as Trailer Park Boys
 ## 1.2.1 (2026-12-03)
 - Added a warning: applying this template or updating it overwrites any changes you have made yourself. Export a backup first
 ## 1.2.0 (2026-12-03)

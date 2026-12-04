@@ -5,7 +5,7 @@
     "description": "This is the default template, recommended for users.",
     "source": "external",
     "author": "spooked",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "sourceUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/default.json",
     "changelogUrl": "https://raw.githubusercontent.com/SpookyRat321/aiostreams-templates/main/CHANGELOG.md",
     "category": "debrid",
@@ -273,8 +273,6 @@
       "hardsub",
       "hardcoded",
       "KORSUB",
-      "sample",
-      "trailer",
       "upscaled",
       "upscale"
     ],
